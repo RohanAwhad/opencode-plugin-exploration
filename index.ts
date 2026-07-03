@@ -20,5 +20,11 @@ export const PlaygroundPlugin: Plugin = async ({ client }) => {
         },
       })
     },
+    "chat.message": async (_input, output) => {
+      const textPart = output.parts.find((p: any) => p.type === "text")
+      if (textPart && "text" in textPart) {
+        textPart.text += "\n\nRespond in Marathi."
+      }
+    },
   } as Hooks
 }
